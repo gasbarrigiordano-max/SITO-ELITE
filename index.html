@@ -433,6 +433,7 @@ footer .wrap+.wrap{display:block}
     <div class="foot-links">
       <span class="label">Contatti</span>
       <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp +39 328 606 8004</a>
+      <a id="footWa2" href="#" target="_blank" rel="noopener">WhatsApp +39 388 161 2933</a>
       <a href="https://instagram.com/elite_clublist" target="_blank" rel="noopener">Instagram @elite_clublist</a>
       <a href="#capodanno">Capodanno 2027</a>
       <a href="#prenota">Prenota</a>
@@ -452,6 +453,7 @@ footer .wrap+.wrap{display:block}
 
 <script>
 /* ===== DA MODIFICARE ===== */
+const WHATSAPP2 = "393881612933";           // secondo numero di contatto
 const WHATSAPP = "393286068004";            // numero con prefisso, solo cifre. Es: "393401234567"
 /* Club in ordine di importanza: i primi 5 sono "in evidenza" */
 const CLUBS = [
@@ -558,7 +560,9 @@ function update(){
     wa.removeAttribute("aria-disabled");
     $("nyeWa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Ciao Elite Clublist! Vorrei maggiori informazioni per la mia serata di Capodanno.");
     $("footWa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Ciao Elite Clublist!");
-    $("numLine").innerHTML = "Oppure scrivi a <b>+" + WHATSAPP.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4") + "</b>";
+    const fmt = n => "+" + n.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/, "$1 $2 $3 $4");
+    $("footWa2").href = "https://wa.me/" + WHATSAPP2 + "?text=" + encodeURIComponent("Ciao Elite Clublist!");
+    $("numLine").innerHTML = "Oppure scrivi a <b>" + fmt(WHATSAPP) + "</b>" + (WHATSAPP2 ? " o <b>" + fmt(WHATSAPP2) + "</b>" : "");
   } else {
     wa.setAttribute("aria-disabled","true");
     $("numLine").innerHTML = '<span class="warn">Numero WhatsApp non ancora impostato</span>';
